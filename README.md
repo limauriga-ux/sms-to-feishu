@@ -1,47 +1,61 @@
 # SMS to Feishu
 
-Small Android app that forwards incoming SMS messages to a Feishu/Lark app bot private chat.
+一个轻量 Android 短信转发工具：手机收到短信后，通过飞书开放平台应用机器人，把短信内容转发到指定飞书私聊。
 
-## Features
+## 功能
 
-- Receives SMS via `android.provider.Telephony.SMS_RECEIVED`.
-- Sends messages through Feishu Open Platform app bot APIs.
-- Supports `email`, `open_id`, `user_id`, and `union_id` recipient IDs.
-- Masks sender numbers by default, showing only the last four characters.
-- Adds the local device name to forwarded messages.
-- Stores pending SMS messages locally before sending.
-- Retries failed sends with backoff: 1, 2, 5, 15, then 60 minutes.
-- Flushes the pending queue on app open, next SMS, retry alarm, and boot.
+- 监听系统短信广播 `android.provider.Telephony.SMS_RECEIVED`。
+- 通过飞书 / Lark 开放平台应用机器人 API 发送私聊消息。
+- 支持 `email`、`open_id`、`user_id`、`union_id` 四种接收人标识类型。
+- 默认隐藏发件号码前缀，只显示末四位。
+- 转发消息里包含本机设备名，方便区分多台手机。
+- 短信到达后先写入本地待发送队列，再尝试发送。
+- 发送失败时自动退避重试：1、2、5、15、60 分钟。
+- 打开 App、收到下一条短信、重试闹钟、手机重启后都会继续冲刷待发送队列。
 
-## Build
+## 构建
 
-This project intentionally avoids Gradle/Android plugin dependencies. It builds with the local Android SDK command-line tools.
+项目刻意不依赖 Gradle 或 Android Gradle Plugin，只使用本机 Android SDK 命令行工具构建。
 
 ```bash
 ./build-apk.sh
 ```
 
-The signed debug APK is written to:
+构建完成后，APK 会输出到：
 
 ```text
 build/sms-to-feishu.apk
 ```
 
-## Install
+## 安装
 
 ```bash
 adb install -r build/sms-to-feishu.apk
 ```
 
-Open the app and configure:
+安装后打开 App，填写以下配置：
 
-- Feishu `app_id`
-- Feishu `app_secret`
-- recipient ID type
-- recipient ID
+- 飞书应用 `app_id`
+- 飞书应用 `app_secret`
+- 接收人类型
+- 接收人标识
 
-Then grant SMS permission and use the test button to verify the bot message path.
+然后授予短信权限，并点击“发送测试消息”验证飞书机器人私聊链路。
 
-## Notes
+## 飞书配置
 
-The app stores `app_secret` in Android app-private storage for convenience. For stronger security, put the Feishu credentials behind a small server-side relay and have the phone call that relay instead.
+你需要先在飞书开放平台创建一个应用，并开启机器人能力。应用需要能获取 `tenant_access_token`，并具备发送消息所需权限。
+
+如果要发给个人号，推荐使用该应用下的 `open_id` 作为接收人标识。注意：飞书的 `open_id` 与应用绑定，不同应用下同一个人的 `open_id` 可能不同。
+
+## 多设备使用
+
+多台 Android 手机可以安装同一个 APK，配置同一个飞书接收人。每台手机独立监听本机短信、独立维护本地队列、独立发送飞书消息，因此不会因为同时收到短信而互相冲突。
+
+转发消息会带上 `设备:` 字段，用来区分短信来自哪台手机。
+
+## 安全说明
+
+为了使用方便，当前版本会把 `app_secret` 保存在 Android 应用私有存储中。日常个人使用通常足够，但如果要进一步提高安全性，建议增加一个服务端中转层：手机只请求你的中转服务，由中转服务保存飞书密钥并调用飞书 API。
+
+请不要把真实的 `app_secret`、个人 `open_id`、授权链接或构建产物提交到公开仓库。
