@@ -1,4 +1,4 @@
-package com.aurigalim.smstofeishu;
+package app.sms2feishu.forwarder;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.UUID;
 
 final class PendingSmsStore {
-    static final String ACTION_RETRY = "com.aurigalim.smstofeishu.RETRY_PENDING";
+    static final String ACTION_RETRY = "app.sms2feishu.forwarder.RETRY_PENDING";
 
     private static final String TAG = "SmsToFeishu";
     private static final String KEY_QUEUE = "pending_sms_queue";

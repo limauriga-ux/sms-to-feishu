@@ -5,7 +5,7 @@ SDK="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
 BUILD_TOOLS="$SDK/build-tools/34.0.0"
 ANDROID_JAR="$SDK/platforms/android-34/android.jar"
 OUT_DIR="build"
-PKG="com.aurigalim.smstofeishu"
+PKG="app.sms2feishu.forwarder"
 
 rm -rf "$OUT_DIR"
 mkdir -p "$OUT_DIR/compiled" "$OUT_DIR/gen" "$OUT_DIR/classes" "$OUT_DIR/dex"

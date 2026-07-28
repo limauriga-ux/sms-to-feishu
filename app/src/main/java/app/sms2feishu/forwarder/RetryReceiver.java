@@ -1,4 +1,4 @@
-package com.aurigalim.smstofeishu;
+package app.sms2feishu.forwarder;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
