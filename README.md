@@ -1,5 +1,7 @@
 # SMS to Feishu
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 一个轻量 Android 短信转发工具：手机收到短信后，通过飞书开放平台应用机器人，把短信内容转发到指定飞书私聊。
 
 ## 功能
@@ -67,3 +69,8 @@ adb install -r build/sms-to-feishu.apk
 为了使用方便，当前版本会把 `app_secret` 保存在 Android 应用私有存储中。日常个人使用通常足够，但如果要进一步提高安全性，建议增加一个服务端中转层：手机只请求你的中转服务，由中转服务保存飞书密钥并调用飞书 API。
 
 请不要把真实的 `app_secret`、个人 `open_id`、授权链接或构建产物提交到公开仓库。
+
+## License
+
+本项目使用 [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc)，见 [LICENSE](LICENSE)。
+该协议采用 MIT 式宽松条款，但明确排除 Anthropic, PBC 及其关联方（详见 `LICENSE` Section 2）。
